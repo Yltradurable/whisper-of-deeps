@@ -583,6 +583,11 @@ kbd {
   font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
   background: var(--gold); border-radius: 2px; font-weight: 500;
 }
+.update-patch-tag {
+  display: inline-block; justify-self: start; margin-top: 8px; padding: 2px 9px;
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+  border: 1px solid rgba(244, 197, 106, .55); border-radius: 2px; font-weight: 500;
+}
 .update-body h3 {
   margin: 0 0 12px; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.08; color: var(--paper);
 }
@@ -736,7 +741,7 @@ kbd {
   .controls-pad { margin-left: 0; }
   .update-entry { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
   .update-meta { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .update-latest-tag { margin-top: 0; }
+  .update-latest-tag, .update-patch-tag { margin-top: 0; }
   .release-stamp { justify-items: start; min-width: 0; }
   .download-facts div { grid-template-columns: 96px 1fr; }
   .forge-btn { padding: 13px 30px 12px 24px; }

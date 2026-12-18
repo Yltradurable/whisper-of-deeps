@@ -4,16 +4,29 @@
    ДАННЫЕ САЙТА — обновляйте только этот объект при выходе нового патча:
    1) положите новый архив рядом с index.html и укажите его в archive.file;
    2) добавьте новый выпуск первым в массив updates (version, codename, date, notes);
+      для мелких исправлений без нового контента ставьте kind: 'patch' и title — он попадёт в ленту с меткой «патч»;
    3) при необходимости обновите archive.sizeLabel.
    Версии, даты, кнопки скачивания и лента обновлений подставятся сами.
    ========================================================================== */
 const GAME_DATA = {
   archive: {
-    file: 'whisper-of-deeps-v1.2.zip',
+    file: 'whisper-of-deeps-v1.2.1.zip',
     platform: 'Windows 64-bit',
     sizeLabel: '42 МБ'
   },
   updates: [
+    {
+      version: 'v1.2.1',
+      codename: 'Свет во тьме',
+      kind: 'patch',
+      title: 'Патч 1.2.1 — фонарь снова виден',
+      date: '18 декабря 2026',
+      notes: [
+        'Фонарь в тёмных комнатах теперь снова видно: он крупнее, висит за спиной героя и появляется автоматически при входе в темноту.',
+        'Клавиша F по-прежнему зажигает и убирает фонарь, когда вы внутри тёмной комнаты.',
+        'В кооперативе у каждого игрока свой ник: хост видит ник напарника, а клиент — ник хоста.'
+      ]
+    },
     {
       version: 'v1.2',
       codename: 'Свет во тьме',
@@ -22,8 +35,7 @@ const GAME_DATA = {
         'Тёмные комнаты очищены от факелов и ламп: теперь там светится только фонарь героя.',
         'Фонарь достаётся только в темноте и получил новую плавную физику — висит за спиной и аккуратно следует за героем, не перелетая через него при развороте.',
         'У каждого врага свой звук смерти (у скелета — кости), у лавки — собственный звук открытия, а наведение на кнопки стало тише и мягче.',
-        'Починен ввод ника в меню и настройках; удар вниз по обычным мобам больше не подбрасывает героя.',
-        'В кооперативе у каждого игрока теперь свой ник: хост видит ник напарника, а клиент — ник хоста.'
+        'Починен ввод ника в меню и настройках; удар вниз по обычным мобам больше не подбрасывает героя.'
       ]
     },
     {
@@ -106,6 +118,13 @@ const GAME_DATA = {
       meta.appendChild(version);
       meta.appendChild(date);
 
+      if (update.kind === 'patch') {
+        const patchTag = document.createElement('span');
+        patchTag.className = 'update-patch-tag';
+        patchTag.textContent = 'патч';
+        meta.appendChild(patchTag);
+      }
+
       if (isLatest) {
         const tag = document.createElement('span');
         tag.className = 'update-latest-tag';
@@ -117,7 +136,7 @@ const GAME_DATA = {
       body.className = 'update-body';
 
       const title = document.createElement('h3');
-      title.textContent = update.codename || update.version;
+      title.textContent = update.title || update.codename || update.version;
       body.appendChild(title);
 
       const list = document.createElement('ul');
