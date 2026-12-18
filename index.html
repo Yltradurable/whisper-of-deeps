@@ -1,0 +1,397 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whisper of Deeps — тёмный пиксельный платформер о глубинах</title>
+  <meta name="description" content="Whisper of Deeps — атмосферный пиксельный платформер в подземных пещерах. Четыре биома, шесть героев, боссы, реликвии и кооператив на двоих по LAN или Radmin VPN. Версия v1.1 «Зов глубин» уже доступна.">
+  <meta name="theme-color" content="#061217">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Whisper of Deeps — Шёпот глубин">
+  <meta property="og:description" content="Пиксельный платформер о точном движении и подземных глубинах. Уже вышло обновление v1.1 «Зов глубин».">
+  <meta property="og:image" content="images/cover.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#hero" aria-label="Whisper of Deeps — на первый экран">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M14 2 19 10 16.5 22 14 26 11.5 22 9 10Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M14 2v24M9 10l5 3 5-3M11.5 22l2.5-4 2.5 4" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+        </svg>
+        <span class="brand-text">Whisper of Deeps</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#world">Мир</a>
+        <a href="#gallery">Кадры</a>
+        <a href="#features">Внутри</a>
+        <a href="#updates">Обновления</a>
+      </nav>
+      <a class="header-cta" href="whisper-of-deeps-v1.1.zip" download>
+        <span>Скачать</span>
+        <span class="header-cta-ver" data-version>v1.1</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-art">
+          <img src="images/cover.png" alt="" width="1280" height="588" fetchpriority="high">
+        </div>
+        <div class="hero-veil"></div>
+        <div class="hero-fog hero-fog--one"></div>
+        <div class="hero-fog hero-fog--two"></div>
+        <canvas id="dustCanvas"></canvas>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>пиксельный платформер</span><span class="eyebrow-dot"></span><span>кооператив на двоих</span></p>
+
+          <a class="update-badge" href="#updates" aria-label="Вышло обновление v1.1 — перейти к списку изменений">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span class="badge-text">Вышло обновление</span>
+            <span class="badge-dot" aria-hidden="true">•</span>
+            <strong class="badge-ver" data-version>v1.1</strong>
+            <span class="badge-name" data-codename>«Зов глубин»</span>
+          </a>
+
+          <h1 class="hero-title" id="hero-title" aria-label="Whisper of Deeps">
+            <span class="title-row"><span class="title-word">Whisper</span></span>
+            <span class="title-row title-row--accent"><span class="title-word">of Deeps</span></span>
+          </h1>
+
+          <p class="hero-ru">Шёпот глубин</p>
+          <p class="hero-lead">Тьма под корнями мира дышит. Спуститесь в четыре забытых биома, отыщите реликвии и одолейте их стражей — в одиночку или вдвоём по сети.</p>
+
+          <div class="hero-actions">
+            <a class="forge-btn" href="whisper-of-deeps-v1.1.zip" download data-magnetic>
+              <span class="forge-btn-main">Скачать <span data-version>v1.1</span></span>
+              <span class="forge-btn-sub">Windows 64-bit · <span data-size>42 МБ</span></span>
+            </a>
+            <a class="ghost-link" href="#gallery">
+              <span>Заглянуть в пещеры</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10m0 0 4-4m-4 4L4 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-rail" aria-label="Коротко об игре">
+          <div class="rail-item">
+            <span class="rail-num">04</span>
+            <span class="rail-label">биома<small>от мшистых гротов до древних руин</small></span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-num">06</span>
+            <span class="rail-label">героев<small>у каждого свой характер и пассивка</small></span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-num">10</span>
+            <span class="rail-label">оружий<small>от мини-меча до косы и клинка зари</small></span>
+          </div>
+          <div class="rail-item">
+            <span class="rail-num">02</span>
+            <span class="rail-label">игрока<small>кооператив по LAN и Radmin VPN</small></span>
+          </div>
+        </aside>
+      </div>
+
+      <a class="scroll-cue" href="#world" aria-label="Листать вниз">
+        <span class="scroll-line" aria-hidden="true"></span>
+        <span>вниз, во тьму</span>
+      </a>
+    </section>
+
+    <section class="manifesto" id="world" aria-labelledby="world-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="kicker">01 — под землёй</span>
+          <h2 id="world-title">Тишина, в которой слышно <em>каждый шаг</em></h2>
+        </header>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-copy">
+            <p class="lead reveal">Никто уже не помнит, кто прорубил первые ходы в этих пещерах. Теперь здесь только эхо капель, свет редких кристаллов и шёпот, который зовёт всё глубже.</p>
+            <p class="reveal" data-delay="1">«Whisper of Deeps» — рукотворный пиксельный платформер о точном движении. Резкий рывок, удар вниз по врагу, прыжок от стены: мир не прощает спешки, но щедро награждает за смелость. Исследуйте четыре биома, разбивайте треснувшие плиты, ищите тайники с реликвиями и читайте записки тех, кто спускался до вас.</p>
+            <p class="reveal" data-delay="2">Здесь нет карты с готовым маршрутом. Есть фонарь в руке, звук шагов и ощущение, что пещера смотрит в ответ.</p>
+          </div>
+
+          <aside class="manifesto-note reveal" data-delay="1" aria-label="Биомы игры">
+            <p class="note-title">маршрут вниз</p>
+            <ol class="biome-list">
+              <li>
+                <span class="biome-index">I</span>
+                <div><strong>Мшистые гроты</strong><small>влажные своды, тёплые факелы и первые твари</small></div>
+              </li>
+              <li>
+                <span class="biome-index">II</span>
+                <div><strong>Кристальные шахты</strong><small>скелеты-воины, бледное свечение и звон капель</small></div>
+              </li>
+              <li>
+                <span class="biome-index">III</span>
+                <div><strong>Затопленные залы</strong><small>холодная вода, затонувшие механизмы и тени на дне</small></div>
+              </li>
+              <li>
+                <span class="biome-index">IV</span>
+                <div><strong>Древние руины</strong><small>знаки забытого культа и последний страж глубин</small></div>
+              </li>
+            </ol>
+            <p class="note-foot">В каждом биоме — лавка, комната ловушек и свой босс.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <span class="kicker">02 — кадры</span>
+            <h2 id="gallery-title">Пещера, какой вы её <em>увидите</em></h2>
+          </div>
+          <p class="section-aside">Настоящие кадры из игры: свет фонаря, кристаллы и боссы, которых лучше не злить.</p>
+        </header>
+
+        <div class="journal-grid">
+          <figure class="frame frame--lead reveal">
+            <button class="frame-btn" type="button" data-lightbox data-index="0" aria-label="Открыть кадр: Мшистые гроты">
+              <img src="images/shot-1.png" alt="Мшистые гроты: герой с фонарём среди монет и пещерных огней" width="1280" height="720">
+              <span class="frame-shade" aria-hidden="true"></span>
+              <span class="frame-cap"><span class="frame-num">01</span><span><strong>Мшистые гроты</strong><small>первый биом: факелы, монеты и первые твари</small></span></span>
+              <span class="frame-zoom" aria-hidden="true">рассмотреть ↗</span>
+            </button>
+          </figure>
+
+          <figure class="frame frame--side reveal" data-delay="1">
+            <button class="frame-btn" type="button" data-lightbox data-index="1" aria-label="Открыть кадр: Хозяин биома">
+              <img src="images/shot-2.png" alt="Бой с боссом в пещере: герой уворачивается от панцирного бурильщика" width="1280" height="720">
+              <span class="frame-shade" aria-hidden="true"></span>
+              <span class="frame-cap"><span class="frame-num">02</span><span><strong>Хозяин биома</strong><small>у каждого свои повадки и фазы</small></span></span>
+              <span class="frame-zoom" aria-hidden="true">рассмотреть ↗</span>
+            </button>
+          </figure>
+
+          <figure class="frame frame--small reveal" data-delay="2">
+            <button class="frame-btn" type="button" data-lightbox data-index="2" aria-label="Открыть кадр: Проход открыт">
+              <img src="images/shot-3.png" alt="Награда после боя с боссом и открытый проход в следующий биом" width="1280" height="720">
+              <span class="frame-shade" aria-hidden="true"></span>
+              <span class="frame-cap"><span class="frame-num">03</span><span><strong>Проход открыт</strong><small>после боя можно выдохнуть</small></span></span>
+              <span class="frame-zoom" aria-hidden="true">рассмотреть ↗</span>
+            </button>
+          </figure>
+
+          <figure class="frame frame--small reveal" data-delay="3">
+            <button class="frame-btn" type="button" data-lightbox data-index="3" aria-label="Открыть кадр: Кристальные шахты">
+              <img src="images/shot-4.png" alt="Кристальные шахты: второй биом с фиолетовыми кристаллами и новыми врагами" width="1280" height="720">
+              <span class="frame-shade" aria-hidden="true"></span>
+              <span class="frame-cap"><span class="frame-num">04</span><span><strong>Кристальные шахты</strong><small>второй биом и его бледные огни</small></span></span>
+              <span class="frame-zoom" aria-hidden="true">рассмотреть ↗</span>
+            </button>
+          </figure>
+
+          <aside class="gallery-note reveal" data-delay="2">
+            <p class="gallery-mark" aria-hidden="true">“</p>
+            <p class="gallery-quote">Чем глубже спуск, тем меньше света остаётся позади — и тем важнее каждый шаг.</p>
+            <p class="gallery-meta">четыре биома · один фонарь · бесконечно много поводов вернуться</p>
+          </aside>
+        </div>
+        <p class="gallery-hint reveal">Нажмите на кадр, чтобы открыть его во весь экран. Листать можно стрелками или клавишами ← →.</p>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="kicker">03 — что внутри</span>
+          <h2 id="features-title">Сделано для двоих — и для <em>одиночек</em></h2>
+        </header>
+
+        <div class="feature-layout">
+          <article class="feature-coop reveal">
+            <div class="coop-head">
+              <span class="coop-kicker">кооператив по сети</span>
+              <h3>Два фонаря<br>в одной тьме</h3>
+            </div>
+            <p class="coop-lead">Подключитесь напрямую по IP и порту — в локальной сети или через Radmin VPN. Хост создаёт игру и сообщает адрес, второй игрок вводит его в лобби.</p>
+            <ul class="coop-points">
+              <li>Общие монеты и покупки — за оружие или улучшение платят один раз на двоих</li>
+              <li>Павшего напарника можно поднять рядом, пока не истекло время</li>
+              <li>Своя пассивка у каждого героя — выбирайте пару под свой стиль</li>
+            </ul>
+            <div class="coop-diagram" aria-hidden="true">
+              <svg viewBox="0 0 420 96" role="presentation">
+                <path d="M54 52 C 132 8, 288 8, 366 52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" opacity=".55"/>
+                <circle cx="54" cy="52" r="22" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+                <circle cx="54" cy="52" r="7" fill="currentColor"/>
+                <circle cx="366" cy="52" r="22" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+                <circle cx="366" cy="52" r="7" fill="currentColor"/>
+                <text x="54" y="90" text-anchor="middle">хост</text>
+                <text x="366" y="90" text-anchor="middle">напарник</text>
+                <circle cx="210" cy="24" r="3" fill="currentColor" opacity=".8"/>
+              </svg>
+            </div>
+          </article>
+
+          <div class="feature-list">
+            <article class="feature-row reveal">
+              <span class="f-num">06</span>
+              <div>
+                <h4>Герои и пассивки</h4>
+                <p>Светляк-скиталец, Крот-рудокоп, Паук-ткач, Аксолотль-охотник, Рыцарь-жук и Теневой клинок. У каждого — свой силуэт, история и бонус, который меняет тактику.</p>
+              </div>
+            </article>
+            <article class="feature-row reveal" data-delay="1">
+              <span class="f-num">10</span>
+              <div>
+                <h4>Оружие и способности</h4>
+                <p>Мини-меч, сабля, кинжалы, посох, двуруч, цеп, секира, копьё, коса и клинок зари. Торговец в каждом биоме продаёт оружие, пять способностей и улучшения здоровья и урона.</p>
+              </div>
+            </article>
+            <article class="feature-row reveal" data-delay="2">
+              <span class="f-num">04</span>
+              <div>
+                <h4>Боссы и «Новая игра+»</h4>
+                <p>В конце каждого биома ждёт уникальный босс. После финала открывается «Новая игра+» с усиленными врагами — если захотите проверить себя ещё раз.</p>
+              </div>
+            </article>
+            <article class="feature-row reveal" data-delay="3">
+              <span class="f-num">02</span>
+              <div>
+                <h4>Тайники и голоса прошлого</h4>
+                <p>Бейте вниз по треснувшим плитам, чтобы найти комнаты с реликвиями, и собирайте восемь записок лора. То, что вы нашли, остаётся с вами.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="controls-strip reveal" aria-label="Управление на клавиатуре и геймпаде">
+          <span class="controls-title">управление</span>
+          <span><kbd>A</kbd><kbd>D</kbd> бег</span>
+          <span><kbd>Пробел</kbd> прыжок</span>
+          <span><kbd>J</kbd> / <kbd>ЛКМ</kbd> удар</span>
+          <span><kbd>Shift</kbd> рывок</span>
+          <span><kbd>F</kbd> фонарь</span>
+          <span><kbd>E</kbd> лавка / поднять напарника</span>
+          <span class="controls-pad">геймпады Xbox и PlayStation</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="updates" id="updates" aria-labelledby="updates-title">
+      <div class="wrap">
+        <div class="updates-head">
+          <header class="section-head reveal">
+            <span class="kicker">04 — лента обновлений</span>
+            <h2 id="updates-title">Что нового в <em>глубинах</em></h2>
+          </header>
+          <div class="release-stamp reveal" data-delay="1">
+            <span class="stamp-label">актуальная версия</span>
+            <strong data-version>v1.1</strong>
+            <span class="stamp-name" data-codename>«Зов глубин»</span>
+            <span class="stamp-date" data-date>18 декабря 2026</span>
+          </div>
+        </div>
+
+        <div class="update-feed" id="updateFeed">
+          <noscript>
+            <article class="update-entry is-latest">
+              <div class="update-meta"><span class="update-version">v1.1</span><span class="update-date">18 декабря 2026</span></div>
+              <div class="update-body">
+                <h3>Зов глубин</h3>
+                <ul>
+                  <li>Новое меню-пещера с живым фоном и карточкой героя.</li>
+                  <li>Выбранный герой и прогресс сохраняются — «Продолжить» после каждого биома.</li>
+                  <li>Скелет-воин появился в Кристальных шахтах.</li>
+                  <li>Новые шрифты, имена игроков, музыка биомов и улучшенные звуки.</li>
+                </ul>
+              </div>
+            </article>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="download-glow" aria-hidden="true"></div>
+      <svg class="download-crystal" viewBox="0 0 220 320" aria-hidden="true">
+        <path d="M110 8 172 96 146 250 110 312 74 250 48 96Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M110 8v304M48 96l62 36 62-36M74 250l36-58 36 58M79 166l31-64 31 64" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+      </svg>
+      <div class="wrap download-inner">
+        <div class="download-copy reveal">
+          <span class="kicker">05 — или вниз</span>
+          <h2 id="download-title">Фонарь уже в руке.<br><em>Осталось шагнуть.</em></h2>
+          <p>Сборка для Windows 64-bit. Распакуйте архив и запустите <code>WhisperOfDeeps.exe</code> — без лаунчеров, установки и лишних вопросов.</p>
+          <a class="forge-btn forge-btn--large" href="whisper-of-deeps-v1.1.zip" download data-magnetic>
+            <span class="forge-btn-main">Скачать <span data-version>v1.1</span></span>
+            <span class="forge-btn-sub">Windows 64-bit · <span data-size>42 МБ</span> · .zip</span>
+          </a>
+          <p class="download-note">Если игра не запускается, проверьте, что папка <code>WhisperOfDeeps_Data</code> лежит рядом с <code>WhisperOfDeeps.exe</code>.</p>
+        </div>
+
+        <dl class="download-facts reveal" data-delay="1">
+          <div><dt>Платформа</dt><dd>Windows 10 / 11 · 64-bit</dd></div>
+          <div><dt>Версия</dt><dd><span data-version>v1.1</span> <span data-codename>«Зов глубин»</span></dd></div>
+          <div><dt>Обновление</dt><dd><span data-date>18 декабря 2026</span></dd></div>
+          <div><dt>Кооператив</dt><dd>до 2 игроков · LAN / Radmin VPN</dd></div>
+          <div><dt>Файл</dt><dd><a id="archiveLink" href="whisper-of-deeps-v1.1.zip" download>whisper-of-deeps-v1.1.zip</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M14 2 19 10 16.5 22 14 26 11.5 22 9 10Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <div>
+          <strong>Whisper of Deeps</strong>
+          <span>© 2026 Deeps Studio · сделано с фонарём в руке</span>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#world">Мир</a>
+        <a href="#gallery">Кадры</a>
+        <a href="#updates">Обновления</a>
+        <a href="#top">Наверх ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр кадров игры" hidden>
+    <button class="lightbox-backdrop" type="button" data-lb-close aria-label="Закрыть просмотр"></button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightboxCount">1 / 4</span>
+        <button class="lb-close" type="button" data-lb-close aria-label="Закрыть просмотр">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Предыдущий кадр">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <img id="lightboxImg" alt="">
+        <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Следующий кадр">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
